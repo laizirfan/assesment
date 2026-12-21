@@ -1,44 +1,94 @@
-# AzureBay Hotel - Angular Frontend
+# AzureBay Hotel – Angular & Strapi
 
-This is the Angular frontend for the Hotel Booking Portal recruitment assessment.
-It uses Bootstrap 5 for full responsiveness across mobile, tablet, laptop, and large screens, with a clean blue-and-white theme.
+A responsive hotel website developed as part of a Web Developer recruitment assessment
+using Angular & Strapi CMS.
 
-## Pages Included
+## Pages
 
-1. **Home (`/`)** - Hero banner, hotel introduction, featured highlights, and call-to-action banner.
-2. **Rooms & Suites (`/rooms`)** - CMS page header, category filter buttons, responsive room grid, and expandable room detail panels.
-   - Visiting `/services` automatically redirects to `/rooms`.
-3. **About & Contact (`/about`)** - Hotel story, milestones, team members, contact details, and a validated booking inquiry form that sends an HTTP POST request to Strapi.
+### 1. Home (`/`)
+- Dynamic hero section with headline, description and cover image.
+- Hotel introduction.
+- Highlights with images and descriptions.
+- Call-to-action section.
 
-## Folder Structure
+### 2. Services (`/rooms`)
+- Displays hotel services managed through Strapi CMS.
+- Category-based filtering.
+- Service cards with images and descriptions.
+- Expandable service details.
 
-- `src/environments/` - Stores the Strapi API base URL and the `useSampleData` preview switch.
-- `src/app/core/models/` - TypeScript interfaces matching Strapi REST API responses.
-- `src/app/core/services/` - `HotelApiService` for all `HttpClient` GET and POST calls.
-- `src/app/core/data/` - Temporary preview data used only while `useSampleData` is `true`.
-- `src/app/shared/` - Reusable `HeaderComponent`, `FooterComponent`, and `StateBoxComponent`.
-- `src/app/pages/` - Lazy-loaded `HomeComponent`, `RoomsComponent`, and `AboutComponent`.
+### 3. About & Contact (`/about`)
+- Hotel profile and organization overview.
+- Mission and vision.
+- Key milestones.
+- Contact form with client-side validation.
+- Submits inquiries to Strapi using HTTP POST.
 
-## Running Locally
+## Technologies Used
+
+- Angular 21
+- TypeScript
+- Bootstrap 5
+- HTML and CSS
+- Strapi 5 CMS
+- SQLite
+
+## Strapi Content Types
+
+**Single Types**
+- `home-page`
+- `about-page`
+
+**Collection Types**
+- `service-item`
+- `inquiry`
+
+## Project Setup
+
+### Angular Frontend
 
 ```bash
 npm install
 npm start
 ```
 
-Open `http://localhost:4200` in your browser.
+Open `http://localhost:4200`.
 
-## Connecting to Strapi Later
+### Strapi Backend
 
-1. Start your Strapi backend (default: `http://localhost:1337`).
-2. Create the following Strapi content types:
-   - Single Type: `home-page`
-   - Single Type: `rooms-page`
-   - Collection Type: `room`
-   - Single Type: `about-page`
-   - Collection Type: `inquiry`
-3. In Strapi Settings -> Roles -> Public:
-   - Allow `find` / `findOne` on `home-page`, `rooms-page`, `room`, and `about-page`.
-   - Allow only `create` on `inquiry`.
-4. Open `src/environments/environment.ts` and change `useSampleData` to `false`.
-5. Update `src/environments/environment.prod.ts` with your deployed Strapi URL before building for production.
+Navigate to the Strapi project folder and run:
+
+```bash
+npm install
+npm run develop
+```
+
+Strapi runs at `http://localhost:1337`.
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+| GET | `/api/home-page?populate=*` | Home page content |
+| GET | `/api/service-items?populate=*` | Hotel services |
+| GET | `/api/about-page?populate=*` | About page content |
+| POST | `/api/inquiries` | Submit inquiries |
+
+## Configuration
+Update `src/environments/environment.ts` with your Strapi API URL:
+
+```typescript
+export const environment = {
+  apiUrl: 'http://localhost:1337',
+  useSampleData: false
+};
+```
+
+## Features
+
+- Dynamic CMS content management.
+- Responsive design.
+- Reusable Angular components.
+- Typed TypeScript interfaces.
+- Loading, error and empty states.
+- Client-side form validation.
+- Strapi API integration.
