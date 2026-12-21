@@ -43,16 +43,25 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+
+
 .room-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 28px rgba(13, 71, 161, 0.1);
 }
 
 .room-image-wrapper {
-  aspect-ratio: 4 / 3;
-  background-color: var(--hotel-blue-soft);
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
 }
 
+.room-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .room-category-badge {
   background-color: var(--hotel-blue-dark);
   color: #ffffff;
