@@ -155,55 +155,34 @@ export interface TeamMember {
 
 // Data for the About and Contact page (Strapi Single Type: about-page).
 export interface AboutPageData {
-  pageTitle: string;
-  pageSubtitle: string;
-  storyTitle: string;
-  storyParagraphOne: string;
-  storyParagraphTwo: string;
-  lobbyImageUrl: string;
-  lobbyImageAlt: string;
-  address: string;
-  phone: string;
-  email: string;
-  checkInOutHours: string;
-  milestonesTitle: string;
+  title: string;
+  description: string;
+  companyImageUrl: string;
+  companyImageAlt: string;
+  mission: string;
+  vision: string;
   milestones: MilestoneItem[];
-  teamTitle: string;
-  teamSubtitle: string;
-  teamMembers: TeamMember[];
 }
-
 // Raw shape returned by Strapi for the about-page Single Type.
 export interface StrapiAboutPageRaw {
   id: number;
-  pageTitle: string;
-  pageSubtitle: string;
-  storyTitle: string;
-  storyParagraphOne: string;
-  storyParagraphTwo: string;
-  lobbyImage?: StrapiMedia | null;
-  address: string;
-  phone: string;
-  email: string;
-  checkInOutHours: string;
-  milestonesTitle: string;
+  title: string;
+  description: string;
+  companyImage?: StrapiMedia | null;
+  mission: string;
+  vision: string;
   milestones?: MilestoneItem[];
-  teamTitle: string;
-  teamSubtitle: string;
-  teamMembers?: TeamMember[];
 }
+
 
 // Payload sent via HTTP POST to Strapi Collection Type: inquiry.
 export interface InquiryPayload {
-  fullName: string;
+  name: string;
   email: string;
-  phone: string;
-  roomType: string;
-  checkInDate: string;
-  checkOutDate: string;
-  guests: number;
+  subject: string;
   message: string;
 }
+
 
 // Response returned after submitting an inquiry to Strapi.
 export interface InquiryResponse {

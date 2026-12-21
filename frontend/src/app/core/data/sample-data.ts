@@ -147,71 +147,11 @@ export const SAMPLE_ROOMS: RoomItem[] = [
 ];
 
 export const SAMPLE_ABOUT_PAGE: AboutPageData = {
-  pageTitle: 'About Us & Contact',
-  pageSubtitle:
-    'Learn the story behind AzureBay Hotel, meet our leadership team, and send us a booking or general inquiry.',
-  storyTitle: 'Simple Hospitality Built on Trust and Care',
-  storyParagraphOne:
-    'Opened in 2018, AzureBay Hotel was created around a clear idea: guests deserve bright, spotless rooms, fair pricing, and a team that genuinely helps without making things complicated.',
-  storyParagraphTwo:
-    'Over the years we have welcomed solo business guests, families on holiday, and international visitors. Every improvement we make focuses on better sleep, cleaner spaces, and faster support.',
-  lobbyImageUrl: 'images/hotel-lobby.jpg',
-  lobbyImageAlt: 'Bright AzureBay Hotel lobby with white marble floor and blue armchairs',
-  address: '42 Harbor View Avenue, Marina District, Kochi 682001',
-  phone: '+91 484 255 0190',
-  email: 'reservations@azurebayhotel.com',
-  checkInOutHours: 'Check-in: 2:00 PM  |  Check-out: 11:00 AM',
-  milestonesTitle: 'Our Journey So Far',
-  milestones: [
-    {
-      id: 1,
-      year: '2018',
-      title: 'Grand Opening',
-      description:
-        'Welcomed our first guests with 24 bright guest rooms and a courtyard swimming pool.'
-    },
-    {
-      id: 2,
-      year: '2020',
-      title: 'Business Wing Added',
-      description:
-        'Opened dedicated Business Studio rooms with high-speed fiber internet and work desks.'
-    },
-    {
-      id: 3,
-      year: '2023',
-      title: 'Penthouse & Family Floor',
-      description:
-        'Expanded with spacious Family Terrace Rooms and our signature Oceanfront Penthouse Suite.'
-    },
-    {
-      id: 4,
-      year: '2026',
-      title: 'Digital Guest Portal',
-      description:
-        'Launched our content-managed web portal so room info and stay updates remain current.'
-    }
-  ],
-  teamTitle: 'Meet Our Team',
-  teamSubtitle: 'Friendly hospitality professionals looking after your stay.',
-  teamMembers: [
-    {
-      id: 1,
-      name: 'Anita Menon',
-      role: 'General Manager',
-      bio: 'Leads daily hotel operations and ensures every guest enjoys a peaceful, well-run stay.'
-    },
-    {
-      id: 2,
-      name: 'Rahul Nair',
-      role: 'Head of Guest Relations',
-      bio: 'Coordinates room requests, family arrangements, and personalized local travel guidance.'
-    },
-    {
-      id: 3,
-      name: 'Meera Thomas',
-      role: 'Housekeeping Director',
-      bio: 'Oversees room preparation standards, fresh linens, and quality inspections across all floors.'
-    }
-  ]
+   title: 'About Us',
+  description: 'We provide reliable digital solutions to help businesses grow.',
+  companyImageUrl: '',
+  companyImageAlt: 'Company image',
+  mission: 'To deliver meaningful digital solutions.',
+  vision: 'To empower businesses through technology.',
+  milestones: []
 };

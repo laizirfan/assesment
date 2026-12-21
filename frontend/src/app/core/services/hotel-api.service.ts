@@ -161,47 +161,37 @@ const formatted: HomePageData = {
 }
 
   // Fetches About & Contact page content from Strapi Single Type: /api/about-page.
-  getAboutPage(): Observable<AboutPageData> {
-    if (environment.useSampleData) {
-      return of(SAMPLE_ABOUT_PAGE).pipe(delay(250));
-    }
-
-    const url = this.apiBaseUrl + '/api/about-page?populate=*';
-
-    return this.http.get<StrapiSingleResponse<StrapiAboutPageRaw>>(url).pipe(
-      map((response) => {
-        if (!response.data) {
-          throw new Error('About page content is empty in Strapi.');
-        }
-
-        const raw = response.data;
-        const formatted: AboutPageData = {
-          pageTitle: raw.pageTitle,
-          pageSubtitle: raw.pageSubtitle,
-          storyTitle: raw.storyTitle,
-          storyParagraphOne: raw.storyParagraphOne,
-          storyParagraphTwo: raw.storyParagraphTwo,
-          lobbyImageUrl: this.buildImageUrl(raw.lobbyImage?.url),
-          lobbyImageAlt: raw.lobbyImage?.alternativeText || 'Hotel lobby',
-          address: raw.address,
-          phone: raw.phone,
-          email: raw.email,
-          checkInOutHours: raw.checkInOutHours,
-          milestonesTitle: raw.milestonesTitle,
-          milestones: raw.milestones || [],
-          teamTitle: raw.teamTitle,
-          teamSubtitle: raw.teamSubtitle,
-          teamMembers: raw.teamMembers || []
-        };
-
-        return formatted;
-      }),
-      catchError((error) => {
-        console.error('Failed to load about page from Strapi:', error);
-        return throwError(() => new Error('Unable to load the about page right now. Please make sure the CMS server is running.'));
-      })
-    );
+ getAboutPage(): Observable<AboutPageData> {
+  if (environment.useSampleData) {
+    return of(SAMPLE_ABOUT_PAGE).pipe(delay(250));
   }
+
+  const url = this.apiBaseUrl + '/api/about-page?populate=*';
+
+  return this.http.get<StrapiSingleResponse<StrapiAboutPageRaw>>(url).pipe(
+    map((response) => {
+      if (!response.data) {
+        throw new Error('About page content is empty in Strapi.');
+      }
+
+      const raw = response.data;
+
+      return {
+        title: raw.title,
+        description: raw.description,
+        companyImageUrl: this.buildImageUrl(raw.companyImage?.url),
+        companyImageAlt: raw.companyImage?.alternativeText || 'Company image',
+        mission: raw.mission,
+        vision: raw.vision,
+        milestones: raw.milestones || []
+      };
+    }),
+    catchError((error) => {
+      console.error('Failed to load about page:', error);
+      return throwError(() => new Error('Unable to load the about page.'));
+    })
+  );
+}
 
   // Submits a guest contact or booking inquiry to Strapi via HTTP POST.
   submitInquiry(payload: InquiryPayload): Observable<InquiryResponse> {
