@@ -56,7 +56,9 @@ export class HotelApiService {
       return of(SAMPLE_HOME_PAGE).pipe(delay(250));
     }
 
-    const url = this.apiBaseUrl + '/api/home-page?populate=*';
+    // const url = this.apiBaseUrl + '/api/home-page?populate=*';
+    const url = this.apiBaseUrl +
+  '/api/home-page?populate[coverImage]=true&populate[highlights][populate]=icon';
 
     return this.http.get<StrapiSingleResponse<StrapiHomePageRaw>>(url).pipe(
       map((response) => {
