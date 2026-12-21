@@ -1,0 +1,90 @@
+/* Global blue-and-white theme variables used across all pages */
+:root {
+  --hotel-blue-dark: #0a2558;
+  --hotel-blue-primary: #1565c0;
+  --hotel-blue-hover: #0d47a1;
+  --hotel-blue-soft: #eef5ff;
+  --hotel-border: #d7e4f8;
+  --hotel-text-main: #1b2a41;
+  --hotel-text-muted: #52647c;
+}
+
+/* Base font and smooth scrolling for anchor links like #contact-form */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--hotel-text-main);
+  background-color: #ffffff;
+  margin: 0;
+}
+
+/* Shared section heading helpers */
+.section-eyebrow {
+  color: var(--hotel-blue-primary);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+.section-title {
+  color: var(--hotel-blue-dark);
+}
+
+.section-soft-blue {
+  background-color: var(--hotel-blue-soft);
+}
+
+/* Shared primary blue button style */
+.btn-hotel-primary {
+  background-color: var(--hotel-blue-primary);
+  border-color: var(--hotel-blue-primary);
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-hotel-primary:hover,
+.btn-hotel-primary:focus {
+  background-color: var(--hotel-blue-hover);
+  border-color: var(--hotel-blue-hover);
+  color: #ffffff;
+}
+
+/* Shared secondary blue outline button style */
+.btn-hotel-outline {
+  background-color: #ffffff;
+  border: 1px solid var(--hotel-blue-primary);
+  color: var(--hotel-blue-primary);
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-hotel-outline:hover,
+.btn-hotel-outline:focus {
+  background-color: var(--hotel-blue-soft);
+  color: var(--hotel-blue-hover);
+}
+
+/* Extra-wide screen comfort so content stays nicely centered */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+/* Keep navbar button sized naturally on desktop and full width on mobile */
+@media (min-width: 992px) {
+  .w-lg-auto {
+    width: auto !important;
+  }
+}
+
+@media (min-width: 576px) {
+  .w-sm-auto {
+    width: auto !important;
+  }
+}

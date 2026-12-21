@@ -1,0 +1,24 @@
+.state-box {
+  max-width: 560px;
+  background-color: #ffffff;
+  border: 1px solid var(--hotel-border);
+}
+
+.state-title {
+  color: var(--hotel-blue-dark);
+}
+
+.state-icon {
+  width: 56px;
+  height: 56px;
+}
+
+.state-icon-empty {
+  background-color: var(--hotel-blue-soft);
+  color: var(--hotel-blue-primary);
+}
+
+.state-icon-error {
+  background-color: #fff1f2;
+  color: #b42318;
+}

@@ -1,0 +1,85 @@
+.page-banner {
+  background-color: var(--hotel-blue-soft);
+  border-bottom: 1px solid var(--hotel-border);
+}
+
+.page-banner-subtitle {
+  max-width: 660px;
+}
+
+.about-heading {
+  color: var(--hotel-blue-dark);
+}
+
+.lobby-image-wrapper {
+  aspect-ratio: 16 / 10;
+  background-color: var(--hotel-blue-soft);
+}
+
+.hours-box,
+.contact-info-card {
+  background-color: #ffffff;
+  border: 1px solid var(--hotel-border);
+}
+
+.hours-icon {
+  width: 44px;
+  height: 44px;
+  background-color: var(--hotel-blue-soft);
+  color: var(--hotel-blue-primary);
+  font-size: 1.2rem;
+}
+
+.section-header {
+  max-width: 620px;
+}
+
+.milestone-card {
+  background-color: #ffffff;
+  border: 1px solid var(--hotel-border) !important;
+  box-shadow: 0 6px 18px rgba(13, 71, 161, 0.05);
+}
+
+.milestone-year {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.9rem;
+  color: var(--hotel-blue-primary);
+  background-color: var(--hotel-blue-soft);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.team-card {
+  background-color: #f8fbff;
+  border: 1px solid var(--hotel-border) !important;
+}
+
+.team-avatar {
+  width: 64px;
+  height: 64px;
+  background-color: var(--hotel-blue-primary);
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.team-role {
+  color: var(--hotel-blue-primary);
+}
+
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid var(--hotel-border) !important;
+  box-shadow: 0 8px 26px rgba(13, 71, 161, 0.06);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--hotel-blue-primary);
+  box-shadow: 0 0 0 0.2rem rgba(21, 101, 192, 0.16);
+}
+
+.form-control-lg,
+.form-select-lg {
+  font-size: 0.96rem;
+}

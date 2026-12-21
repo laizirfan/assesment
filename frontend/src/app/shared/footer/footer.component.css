@@ -1,0 +1,38 @@
+.site-footer {
+  background-color: var(--hotel-blue-dark);
+}
+
+.footer-brand-icon {
+  width: 34px;
+  height: 34px;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.footer-heading {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #cfe0ff;
+}
+
+.footer-text {
+  color: #dce8ff;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.footer-link {
+  color: #e6efff;
+  text-decoration: none;
+  font-size: 0.94rem;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  color: #c6d9fa;
+}

@@ -1,0 +1,141 @@
+@if (isLoading) {
+  <section class="container py-5 my-5">
+    <app-state-box
+      mode="loading"
+      title="Loading home page..."
+      message="Fetching hotel highlights and welcome details."
+    ></app-state-box>
+  </section>
+} @else if (errorMessage) {
+  <section class="container py-5 my-5">
+    <app-state-box
+      mode="error"
+      title="Could not load home page"
+      [message]="errorMessage"
+      [showRetry]="true"
+      (retryClicked)="loadHomePage()"
+    ></app-state-box>
+  </section>
+} @else if (!homeData) {
+  <section class="container py-5 my-5">
+    <app-state-box
+      mode="empty"
+      title="No home page content found"
+      message="Please add and publish home-page content in Strapi CMS."
+    ></app-state-box>
+  </section>
+} @else {
+  <!-- Section 1: Hero banner with hotel cover image -->
+  <section class="hero-section position-relative overflow-hidden">
+    <img
+      [src]="homeData.coverImageUrl"
+      [alt]="homeData.coverImageAlt"
+      class="hero-image w-100 h-100 object-fit-cover position-absolute top-0 start-0"
+    />
+    <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+    <div class="container position-relative hero-content d-flex align-items-center">
+      <div class="row w-100">
+        <div class="col-12 col-lg-8 col-xl-7 text-white">
+          <span class="hero-label d-inline-block rounded-pill px-3 py-1 mb-3 fw-semibold">
+            AzureBay Hotel
+          </span>
+          <h1 class="display-5 fw-bold lh-sm mb-3">
+            {{ homeData.headline }}
+          </h1>
+          <p class="lead hero-subtext mb-4">
+            {{ homeData.subheadline }}
+          </p>
+          <div class="d-flex flex-column flex-sm-row gap-3">
+            <a [routerLink]="homeData.primaryButtonLink" class="btn btn-hotel-primary btn-lg px-4">
+              {{ homeData.primaryButtonText }}
+            </a>
+            <a routerLink="/about" fragment="contact-form" class="btn btn-outline-light btn-lg px-4">
+              Contact &amp; Inquiries
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Introductory overview block -->
+  <section class="py-5 bg-white">
+    <div class="container py-md-4">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-5">
+          <p class="section-eyebrow text-uppercase fw-semibold mb-2">Welcome</p>
+          <h2 class="section-title fw-bold mb-0">
+            {{ homeData.overviewTitle }}
+          </h2>
+        </div>
+        <div class="col-12 col-lg-7">
+          <p class="fs-5 text-body mb-3 lh-base">
+            {{ homeData.overviewDescription }}
+          </p>
+          <!-- <p class="text-secondary mb-0 lh-base">
+            {{ homeData.overviewNote }}
+          </p> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Featured highlights (repeatable Strapi component) -->
+  <section class="py-5 section-soft-blue">
+    <div class="container py-md-4">
+      <div class="text-center mx-auto section-header mb-5">
+        <p class="section-eyebrow text-uppercase fw-semibold mb-2">Highlights</p>
+        <!-- <h2 class="section-title fw-bold mb-2">{{ homeData.highlightsTitle }}</h2>
+        <p class="text-secondary mb-0">{{ homeData.highlightsSubtitle }}</p> -->
+        <h2 class="section-title fw-bold mb-2">What We Offer</h2>
+      </div>
+
+      @if (homeData.highlights.length === 0) {
+        <app-state-box
+          mode="empty"
+          title="No highlights added yet"
+          message="Add highlight items inside the home-page entry in Strapi."
+        ></app-state-box>
+      } @else {
+        <div class="row g-4">
+          @for (item of homeData.highlights; track item.id) {
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="card highlight-card h-100 border-0 rounded-4 p-4">
+                <div class="highlight-icon rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                  <!-- <i [class]="getIconClass(item.iconClass)"></i> -->
+                  <img [src]="item.iconUrl" [alt]="item.iconAlt" class="highlight-image" />
+                </div>
+                <h5 class="fw-semibold card-title-blue mb-2">{{ item.title }}</h5>
+                <p class="text-secondary mb-0 small lh-base">{{ item.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Section 4: Bottom call-to-action banner -->
+  <!-- <section class="py-5 bg-white">
+    <div class="container py-md-3">
+      <div class="cta-banner rounded-4 p-4 p-md-5 text-white">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-lg-8">
+            <h2 class="fw-bold mb-2">{{ homeData.ctaTitle }}</h2>
+            <p class="cta-text mb-0">{{ homeData.ctaDescription }}</p>
+          </div>
+          <div class="col-12 col-lg-4 text-lg-end">
+            <a
+              routerLink="/about"
+              fragment="contact-form"
+              class="btn btn-light btn-lg fw-semibold px-4 cta-button w-100 w-sm-auto"
+            >
+              {{ homeData.ctaButtonText }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+}

@@ -1,0 +1,80 @@
+.page-banner {
+  background-color: var(--hotel-blue-soft);
+  border-bottom: 1px solid var(--hotel-border);
+}
+
+.page-banner-title {
+  color: var(--hotel-blue-dark);
+}
+
+.page-banner-subtitle {
+  max-width: 660px;
+}
+
+.filter-btn {
+  background-color: #ffffff;
+  color: var(--hotel-blue-dark);
+  border: 1px solid var(--hotel-border);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background-color: var(--hotel-blue-soft);
+  border-color: var(--hotel-blue-primary);
+}
+
+.filter-btn-active {
+  background-color: var(--hotel-blue-primary);
+  color: #ffffff;
+  border-color: var(--hotel-blue-primary);
+}
+
+.filter-btn-active:hover {
+  background-color: var(--hotel-blue-dark);
+  color: #ffffff;
+}
+
+.room-card {
+  background-color: #ffffff;
+  border: 1px solid var(--hotel-border) !important;
+  box-shadow: 0 6px 20px rgba(13, 71, 161, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(13, 71, 161, 0.1);
+}
+
+.room-image-wrapper {
+  aspect-ratio: 4 / 3;
+  background-color: var(--hotel-blue-soft);
+}
+
+.room-category-badge {
+  background-color: var(--hotel-blue-dark);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.78rem;
+}
+
+.room-title {
+  color: var(--hotel-blue-dark);
+}
+
+.room-price {
+  color: var(--hotel-blue-primary);
+  font-size: 1.2rem;
+}
+
+.room-specs {
+  background-color: var(--hotel-blue-soft);
+  color: var(--hotel-blue-dark);
+}
+
+.room-details-panel {
+  background-color: #f8fbff;
+  border: 1px solid var(--hotel-border);
+}

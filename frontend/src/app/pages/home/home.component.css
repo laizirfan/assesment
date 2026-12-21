@@ -1,0 +1,87 @@
+.hero-section {
+  min-height: 520px;
+  background-color: var(--hotel-blue-dark);
+}
+
+.hero-content {
+  min-height: 520px;
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.hero-image {
+  object-position: center;
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 37, 88, 0.86) 0%,
+    rgba(13, 71, 161, 0.62) 55%,
+    rgba(13, 71, 161, 0.25) 100%
+  );
+}
+
+.hero-label {
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.hero-subtext {
+  color: #edf4ff;
+  max-width: 600px;
+}
+
+.section-header {
+  max-width: 620px;
+}
+
+.highlight-card {
+  background-color: #ffffff;
+  border: 1px solid var(--hotel-border) !important;
+  box-shadow: 0 6px 20px rgba(13, 71, 161, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(13, 71, 161, 0.1);
+}
+
+.highlight-icon {
+  width: 50px;
+  height: 50px;
+  background-color: var(--hotel-blue-soft);
+  color: var(--hotel-blue-primary);
+  font-size: 1.4rem;
+}
+
+.card-title-blue {
+  color: var(--hotel-blue-dark);
+}
+
+.cta-banner {
+  background: linear-gradient(135deg, var(--hotel-blue-dark) 0%, var(--hotel-blue-primary) 100%);
+}
+
+.cta-text {
+  color: #e4eeff;
+}
+
+.cta-button {
+  color: var(--hotel-blue-dark);
+}
+
+@media (max-width: 767.98px) {
+  .hero-section,
+  .hero-content {
+    min-height: 440px;
+  }
+
+  .hero-content {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}

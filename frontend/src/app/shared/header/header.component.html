@@ -1,0 +1,75 @@
+<header class="site-header sticky-top bg-white border-bottom shadow-sm">
+  <nav class="navbar navbar-expand-lg navbar-light py-3">
+    <div class="container">
+      <!-- Hotel brand logo and name -->
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold brand-text" routerLink="/" (click)="closeMenu()">
+        <span class="brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
+          <i class="bi bi-building"></i>
+        </span>
+        <span>AzureBay Hotel</span>
+      </a>
+
+      <!-- Mobile menu button shown on smaller screens -->
+      <button
+        class="navbar-toggler border-0 shadow-none"
+        type="button"
+        [attr.aria-expanded]="isMenuOpen"
+        aria-label="Toggle navigation menu"
+        (click)="toggleMenu()"
+      >
+        @if (isMenuOpen) {
+          <i class="bi bi-x-lg fs-4 text-primary"></i>
+        } @else {
+          <i class="bi bi-list fs-3 text-primary"></i>
+        }
+      </button>
+
+      <!-- Main navigation links -->
+      <div class="collapse navbar-collapse" [class.show]="isMenuOpen">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 pt-3 pt-lg-0">
+          <li class="nav-item">
+            <a
+              class="nav-link px-3 fw-medium"
+              routerLink="/"
+              routerLinkActive="active-nav-link"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (click)="closeMenu()"
+            >
+              Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link px-3 fw-medium"
+              routerLink="/rooms"
+              routerLinkActive="active-nav-link"
+              (click)="closeMenu()"
+            >
+              Rooms &amp; Suites
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link px-3 fw-medium"
+              routerLink="/about"
+              routerLinkActive="active-nav-link"
+              (click)="closeMenu()"
+            >
+              About &amp; Contact
+            </a>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a
+              class="btn btn-hotel-primary px-4 py-2 w-100 w-lg-auto"
+              routerLink="/about"
+              fragment="contact-form"
+              (click)="closeMenu()"
+            >
+              Book Inquiry
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
