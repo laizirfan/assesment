@@ -38,12 +38,15 @@
   max-width: 620px;
 }
 
+
 .highlight-card {
   background-color: #ffffff;
   border: 1px solid var(--hotel-border) !important;
   box-shadow: 0 6px 20px rgba(13, 71, 161, 0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
 }
+
 
 .highlight-card:hover {
   transform: translateY(-4px);
@@ -51,12 +54,12 @@
 }
 
 .highlight-icon {
-  width: 64px;
-  height: 64px;
-  min-width: 64px;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 1.25rem;
   overflow: hidden;
   background-color: var(--hotel-blue-soft);
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .highlight-icon img {
@@ -64,7 +67,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  padding: 0;
 }
 .card-title-blue {
   color: var(--hotel-blue-dark);
