@@ -217,10 +217,23 @@ const formatted: HomePageData = {
           message: 'Your inquiry has been submitted successfully. Our team will contact you shortly.'
         };
       }),
+      // catchError((error) => {
+      //   console.error('Failed to submit inquiry to Strapi:', error);
+      //   return throwError(() => new Error('Could not send your inquiry right now. Please try again later.'));
+      // })
+
       catchError((error) => {
-        console.error('Failed to submit inquiry to Strapi:', error);
-        return throwError(() => new Error('Could not send your inquiry right now. Please try again later.'));
-      })
+  console.error('Strapi status:', error.status);
+  console.error('Strapi error body:', error.error);
+  console.error('Strapi full error:', error);
+
+  return throwError(() =>
+    new Error(
+      error.error?.error?.message ||
+      'Could not send your inquiry right now.'
+    )
+  );
+})
     );
   }
 }

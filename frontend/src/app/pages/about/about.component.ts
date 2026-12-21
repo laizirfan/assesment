@@ -77,15 +77,19 @@ export class AboutComponent implements OnInit {
     const email = this.email.trim();
     const message = this.message.trim();
 
+    
+
     if (name.length < 2) {
       this.fieldErrors.fullName = 'Please enter a valid name.';
       isValid = false;
     }
 
-    if (!email.includes('@') || !email.includes('.')) {
-      this.fieldErrors.email = 'Please enter a valid email address.';
-      isValid = false;
-    }
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailPattern.test(email)) {
+  this.fieldErrors.email = 'Please enter a valid email address.';
+  isValid = false;
+}
 
     if (message.length < 10) {
       this.fieldErrors.message = 'Please enter at least 10 characters.';
