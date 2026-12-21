@@ -1,137 +1,137 @@
 @if (isLoading) {
-  <section class="container py-5 my-5">
-    <app-state-box mode="loading" title="Loading about page..." message="Fetching company information."></app-state-box>
-  </section>
+<section class="container py-5 my-5">
+  <app-state-box mode="loading" title="Loading about page..." message="Fetching company information."></app-state-box>
+</section>
 } @else if (errorMessage) {
-  <section class="container py-5 my-5">
-    <app-state-box mode="error" title="Could not load about page" [message]="errorMessage" [showRetry]="true" (retryClicked)="loadAboutPage()"></app-state-box>
-  </section>
+<section class="container py-5 my-5">
+  <app-state-box mode="error" title="Could not load about page" [message]="errorMessage" [showRetry]="true"
+    (retryClicked)="loadAboutPage()"></app-state-box>
+</section>
 } @else if (!aboutData) {
-  <section class="container py-5 my-5">
-    <app-state-box mode="empty" title="No about page content found" message="Please publish About page content in Strapi."></app-state-box>
-  </section>
+<section class="container py-5 my-5">
+  <app-state-box mode="empty" title="No about page content found"
+    message="Please publish About page content in Strapi."></app-state-box>
+</section>
 } @else {
-  <section class="page-banner py-5">
-    <div class="container py-md-3">
-      <p class="section-eyebrow text-uppercase fw-semibold mb-2">About Us</p>
-      <h1 class="display-6 fw-bold about-heading mb-2">{{ aboutData.title }}</h1>
-      <p class="text-secondary page-banner-subtitle mb-0">{{ aboutData.description }}</p>
+<section class="page-banner py-5">
+  <div class="container py-md-3">
+    <p class="section-eyebrow text-uppercase fw-semibold mb-2">About Us</p>
+    <h1 class="display-6 fw-bold about-heading mb-2">{{ aboutData.title }}</h1>
+    <p class="text-secondary page-banner-subtitle mb-0">{{ aboutData.description }}</p>
+  </div>
+</section>
+
+@if (aboutData.companyImageUrl) {
+<section class="py-5 bg-white">
+  <div class="container">
+    <img [src]="aboutData.companyImageUrl" [alt]="aboutData.companyImageAlt" class="w-100 rounded-4 shadow-sm"
+      style="max-height: 450px; object-fit: cover;" />
+  </div>
+</section>
+}
+
+<section class="py-5 section-soft-blue">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-md-6">
+        <div class="card milestone-card h-100 border-0 rounded-4 p-4">
+          <p class="section-eyebrow text-uppercase fw-semibold mb-2">Our Purpose</p>
+          <h2 class="section-title fw-bold mb-3">Our Mission</h2>
+          <p class="text-secondary mb-0">{{ aboutData.mission }}</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="card milestone-card h-100 border-0 rounded-4 p-4">
+          <p class="section-eyebrow text-uppercase fw-semibold mb-2">Our Direction</p>
+          <h2 class="section-title fw-bold mb-3">Our Vision</h2>
+          <p class="text-secondary mb-0">{{ aboutData.vision }}</p>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  @if (aboutData.companyImageUrl) {
-    <section class="py-5 bg-white">
-      <div class="container">
-        <img [src]="aboutData.companyImageUrl" [alt]="aboutData.companyImageAlt"
-          class="w-100 rounded-4 shadow-sm" style="max-height: 450px; object-fit: cover;" />
-      </div>
-    </section>
-  }
-
-  <section class="py-5 section-soft-blue">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-12 col-md-6">
-          <div class="card milestone-card h-100 border-0 rounded-4 p-4">
-            <p class="section-eyebrow text-uppercase fw-semibold mb-2">Our Purpose</p>
-            <h2 class="section-title fw-bold mb-3">Our Mission</h2>
-            <p class="text-secondary mb-0">{{ aboutData.mission }}</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6">
-          <div class="card milestone-card h-100 border-0 rounded-4 p-4">
-            <p class="section-eyebrow text-uppercase fw-semibold mb-2">Our Direction</p>
-            <h2 class="section-title fw-bold mb-3">Our Vision</h2>
-            <p class="text-secondary mb-0">{{ aboutData.vision }}</p>
-          </div>
-        </div>
-      </div>
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-eyebrow text-uppercase fw-semibold mb-2">Our Journey</p>
+      <h2 class="section-title fw-bold">Company Milestones</h2>
     </div>
-  </section>
 
-  <section class="py-5 bg-white">
-    <div class="container">
-      <div class="text-center mb-5">
-        <p class="section-eyebrow text-uppercase fw-semibold mb-2">Our Journey</p>
-        <h2 class="section-title fw-bold">Company Milestones</h2>
-      </div>
-
-      @if (aboutData.milestones.length === 0) {
-        <app-state-box mode="empty" title="No milestones added yet" message="Add milestones in Strapi CMS."></app-state-box>
-      } @else {
-        <div class="row g-4">
-          @for (item of aboutData.milestones; track item.id) {
-            <div class="col-12 col-sm-6 col-lg-3">
-              <div class="card milestone-card h-100 border-0 rounded-4 p-4">
-                <span class="milestone-year fw-bold mb-2">{{ item.year }}</span>
-                <h5 class="fw-semibold about-heading mb-2">{{ item.title }}</h5>
-                <p class="text-secondary small mb-0">{{ item.description }}</p>
-              </div>
-            </div>
-          }
+    @if (aboutData.milestones.length === 0) {
+    <app-state-box mode="empty" title="No milestones added yet" message="Add milestones in Strapi CMS."></app-state-box>
+    } @else {
+    <div class="row g-4">
+      @for (item of aboutData.milestones; track item.id) {
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card milestone-card h-100 border-0 rounded-4 p-4">
+          <span class="milestone-year fw-bold mb-2">{{ item.year }}</span>
+          <h5 class="fw-semibold about-heading mb-2">{{ item.title }}</h5>
+          <p class="text-secondary small mb-0">{{ item.description }}</p>
         </div>
+      </div>
       }
     </div>
-  </section>
+    }
+  </div>
+</section>
 
-  <section id="contact-form" class="py-5 section-soft-blue">
-    <div class="container py-md-4">
-      <div class="row justify-content-center">
-        <div class="col-12 col-lg-8">
-          <div class="card form-card border-0 rounded-4 p-4 p-md-5">
-            <h2 class="section-title fw-bold mb-2">Get in Touch</h2>
-            <p class="text-secondary mb-4">Have a question? Send us an inquiry.</p>
+<section id="contact-form" class="py-5 section-soft-blue">
+  <div class="container py-md-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+        <div class="card form-card border-0 rounded-4 p-4 p-md-5">
+          <h2 class="section-title fw-bold mb-2">Get in Touch</h2>
+          <p class="text-secondary mb-4">Have a question? Send us an inquiry.</p>
 
-            @if (formSuccessMessage) {
-              <div class="alert alert-success">{{ formSuccessMessage }}</div>
-            }
-            @if (formErrorMessage) {
-              <div class="alert alert-danger">{{ formErrorMessage }}</div>
-            }
+          @if (formSuccessMessage) {
+          <div class="alert alert-success">{{ formSuccessMessage }}</div>
+          }
+          @if (formErrorMessage) {
+          <div class="alert alert-danger">{{ formErrorMessage }}</div>
+          }
 
-            <form (ngSubmit)="submitForm()" novalidate>
-              <div class="mb-3">
-                <label for="fullName" class="form-label">Full Name *</label>
-                <input id="fullName" name="fullName" type="text" class="form-control form-control-lg"
-                  [(ngModel)]="fullName" [class.is-invalid]="fieldErrors.fullName" />
-                @if (fieldErrors.fullName) {
-                  <div class="invalid-feedback">{{ fieldErrors.fullName }}</div>
-                }
-              </div>
+          <form (ngSubmit)="submitForm()" novalidate>
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name *</label>
+              <input id="fullName" name="fullName" type="text" class="form-control form-control-lg"
+                [(ngModel)]="fullName" [class.is-invalid]="fieldErrors.fullName" />
+              @if (fieldErrors.fullName) {
+              <div class="invalid-feedback">{{ fieldErrors.fullName }}</div>
+              }
+            </div>
 
-              <div class="mb-3">
-                <label for="email" class="form-label">Email Address *</label>
-                <input id="email" name="email" type="email" class="form-control form-control-lg"
-                  [(ngModel)]="email" [class.is-invalid]="fieldErrors.email" />
-                @if (fieldErrors.email) {
-                  <div class="invalid-feedback">{{ fieldErrors.email }}</div>
-                }
-              </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address *</label>
+              <input id="email" name="email" type="email" class="form-control form-control-lg" [(ngModel)]="email"
+                [class.is-invalid]="fieldErrors.email" />
+              @if (fieldErrors.email) {
+              <div class="invalid-feedback">{{ fieldErrors.email }}</div>
+              }
+            </div>
 
-              <div class="mb-3">
-                <label for="subject" class="form-label">Subject</label>
-                <input id="subject" name="subject" type="text" class="form-control form-control-lg"
-                  [(ngModel)]="selectedRoom" />
-              </div>
+            <div class="mb-3">
+              <label for="subject" class="form-label">Subject</label>
+              <input id="subject" name="subject" type="text" class="form-control form-control-lg"
+                [(ngModel)]="selectedRoom" />
+            </div>
 
-              <div class="mb-3">
-                <label for="message" class="form-label">Message *</label>
-                <textarea id="message" name="message" rows="4" class="form-control form-control-lg"
-                  [(ngModel)]="message" [class.is-invalid]="fieldErrors.message"></textarea>
-                @if (fieldErrors.message) {
-                  <div class="invalid-feedback">{{ fieldErrors.message }}</div>
-                }
-              </div>
-
-              <button type="submit" class="btn btn-hotel-primary btn-lg px-5"
-                [disabled]="isSubmitting">
-                {{ isSubmitting ? 'Sending...' : 'Submit Inquiry' }}
-              </button>
-            </form>
-          </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message *</label>
+              <textarea id="message" name="message" rows="4" class="form-control form-control-lg" [(ngModel)]="message"
+                [class.is-invalid]="fieldErrors.message"></textarea>
+              @if (fieldErrors.message) {
+              <div class="invalid-feedback">{{ fieldErrors.message }}</div>
+              }
+            </div>
+            <button type="submit" class="btn btn-hotel-primary btn-lg px-5" [disabled]="isSubmitting">
+              {{ isSubmitting ? 'Sending...' : 'Submit Inquiry' }}
+            </button>
+          </form>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 }
 ```

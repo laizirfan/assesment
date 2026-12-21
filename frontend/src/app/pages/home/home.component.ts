@@ -4,7 +4,6 @@ import { HomePageData } from '../../core/models/hotel.model';
 import { HotelApiService } from '../../core/services/hotel-api.service';
 import { StateBoxComponent } from '../../shared/state-box/state-box.component';
 
-// Home page showing the hero banner, hotel introduction, highlights, and call-to-action.
 @Component({
   selector: 'app-home',
   imports: [RouterLink, StateBoxComponent],
@@ -12,10 +11,7 @@ import { StateBoxComponent } from '../../shared/state-box/state-box.component';
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit {
-  // Stores the Home page data fetched from the API service.
   homeData: HomePageData | null = null;
-
-  // Controls which UI state is shown to the visitor.
   isLoading = false;
   errorMessage = '';
 
@@ -24,12 +20,10 @@ export class HomeComponent implements OnInit {
     private changeDetector: ChangeDetectorRef
   ) {}
 
-  // Runs once when the Home page opens.
   ngOnInit(): void {
     this.loadHomePage();
   }
 
-  // Loads Home page content from the API service and updates the screen states.
   loadHomePage(): void {
     this.isLoading = true;
     this.errorMessage = '';
@@ -39,7 +33,6 @@ export class HomeComponent implements OnInit {
       next: (data) => {
         this.homeData = data;
         this.isLoading = false;
-        // Refresh the view after async data arrives.
         this.changeDetector.detectChanges();
       },
       error: (err: Error) => {
@@ -51,7 +44,6 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  // Returns a safe Bootstrap icon class if the CMS field is empty.
   getIconClass(iconClass: string): string {
     if (iconClass && iconClass.trim().length > 0) {
       return iconClass;
@@ -59,4 +51,5 @@ export class HomeComponent implements OnInit {
       return 'bi bi-check-circle';
     }
   }
+  
 }

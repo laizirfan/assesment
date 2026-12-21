@@ -15,7 +15,6 @@ export class RoomsComponent implements OnInit {
     pageTitle: 'Our Services',
     pageSubtitle: 'Explore the services we offer.'
   };
-
   allRooms: RoomItem[] = [];
   filteredRooms: RoomItem[] = [];
   categories: string[] = ['All'];
@@ -24,10 +23,7 @@ export class RoomsComponent implements OnInit {
   isLoading = false;
   errorMessage = '';
 
-  constructor(
-    private hotelApi: HotelApiService,
-    private changeDetector: ChangeDetectorRef
-  ) {}
+  constructor( private hotelApi: HotelApiService,private changeDetector: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.loadPageData();
@@ -57,7 +53,6 @@ export class RoomsComponent implements OnInit {
 
   buildCategoryList(services: RoomItem[]): void {
     this.categories = ['All'];
-
     for (const service of services) {
       if (service.category && !this.categories.includes(service.category)) {
         this.categories.push(service.category);
@@ -68,7 +63,6 @@ export class RoomsComponent implements OnInit {
   filterByCategory(category: string): void {
     this.selectedCategory = category;
     this.expandedRoomId = null;
-
     this.filteredRooms = category === 'All'
       ? this.allRooms
       : this.allRooms.filter(item => item.category === category);

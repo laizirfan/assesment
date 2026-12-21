@@ -87,7 +87,7 @@ export const SAMPLE_ROOMS: RoomItem[] = [
 ];
 
 export const SAMPLE_ABOUT_PAGE: AboutPageData = {
-   title: 'About Us',
+  title: 'About Us',
   description: 'We provide reliable digital solutions to help businesses grow.',
   companyImageUrl: '',
   companyImageAlt: 'Company image',
