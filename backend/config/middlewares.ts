@@ -8,7 +8,8 @@ const config: Core.Config.Middlewares = [
   name: 'strapi::cors',
   config: {
     origin: [
-      'https://assesment-sigma-self.vercel.app'
+      'https://assesment-sigma-self.vercel.app',
+      'http://localhost:4200'
     ],
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'],
     headers: ['Content-Type', 'Authorization', 'Origin', 'Accept'],
