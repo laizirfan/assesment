@@ -3,6 +3,13 @@
 A responsive hotel website developed as part of a Web Developer recruitment assessment
 using Angular & Strapi CMS.
 
+
+Live Demo
+
+Frontend: https://assesment-sigma-self.vercel.app/
+
+Backend: https://assesment-production-5640020d.up.railway.app/
+
 ## Pages
 
 ### 1. Home (`/`)
@@ -42,6 +49,14 @@ using Angular & Strapi CMS.
 **Collection Types**
 - `service-item`
 - `inquiry`
+
+**Project Structure**
+assesment/
+├── frontend/
+│   └── Angular application
+├── backend/
+│   └── Strapi application
+└── README.md
 
 ## Project Setup
 
